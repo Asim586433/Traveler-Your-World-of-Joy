@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traveler | Your World of Joy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <style>
+        /* ==================== CSS RESET & GLOBAL VARIABLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-dark-blue: #1e40af;
+            --primary-light-blue: #dbeafe;
+            --accent-orange: #f97316;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --text-light: #9ca3af;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* ==================== PAGE TRANSITION & LAYOUT ==================== */
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== HEADER & NAVIGATION ==================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-orange);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-blue);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background-color: var(--white);
+            box-shadow: var(--shadow-hover);
+            border-radius: var(--radius);
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--bg-light);
+            color: var(--primary-blue);
+            padding-left: 25px;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            color: var(--primary-blue);
+        }
+
+        .wishlist-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-orange);
+            color: white;
+            font-size: 0.7rem;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .currency-selector {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--white);
+            color: var(--text-dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .currency-selector:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ==================== HOME PAGE - HERO SECTION ==================== */
+        #home-page {
+            padding-top: 0;
+        }
+
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80') center/cover no-repeat;
+            color: var(--white);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-box {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow-hover);
+            margin-top: 2rem;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px var(--primary-light-blue);
+        }
+
+        .search-btn {
+            grid-column: 1 / -1;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .search-btn:hover {
+            background-color: var(--primary-dark-blue);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== TOP DESTINATIONS SLIDER ==================== */
+        .destinations-slider-container {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .destinations-slider {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.5s ease;
+            padding: 10px 5px;
+        }
+
+        .destination-card {
+            flex: 0 0 auto;
+            width: 220px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .destination-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid var(--white);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .destination-card:hover .destination-img {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light-blue);
+        }
+
+        .destination-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .tour-count {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-btn:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .slider-btn.prev {
+            left: 10px;
+        }
+
+        .slider-btn.next {
+            right: 10px;
+        }
+
+        /* ==================== TOUR CARDS SECTION ==================== */
+        .tours-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            background-color: var(--bg-light);
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .tour-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .tour-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .tour-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent-orange);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .wishlist-btn.active {
+            color: #ef4444;
+        }
+
+        .wishlist-btn:hover {
+            background-color: white;
+            color: #ef4444;
+            transform: scale(1.1);
+        }
+
+        .tour-content {
+            padding: 20px;
+        }
+
+        .tour-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .tour-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .tour-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .rating-value {
+            font-weight: 600;
+        }
+
+        .reviews {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .tour-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .tour-duration, .tour-price {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .tour-price {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        /* ==================== RECOMMENDED CAROUSEL ==================== */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0 60px;
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            flex: 0 0 auto;
+            width: 100%;
+            padding: 0 15px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background-color: var(--primary-blue);
+            transform: scale(1.2);
+        }
+
+        /* ==================== BLOG SECTION ==================== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .blog-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .blog-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .blog-content {
+            padding: 20px;
+        }
+
+        .blog-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .blog-excerpt {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .read-more:hover {
+            gap: 10px;
+        }
+
+        /* ==================== NEWSLETTER SECTION ==================== */
+        .newsletter {
+            background-color: var(--primary-light-blue);
+            padding: 60px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .newsletter h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 16px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .form-message {
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .success {
+            color: #10b981;
+        }
+
+        .error {
+            color: #ef4444;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-blue);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .payment-icon {
+            width: 50px;
+            height: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* ==================== OTHER PAGES STYLES ==================== */
+        .page-header {
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(37, 99, 235, 0.8)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1935&q=80') center/cover no-repeat;
+            padding: 120px 0 80px;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 25px 15px;
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background-color: var(--primary-light-blue);
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        /* Tour Details Page */
+        .tour-detail-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .tour-detail-gallery {
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .tour-detail-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tour-detail-info {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .tour-detail-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .book-now-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+
+        /* Contact Page */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-info-box {
+            background-color: var(--primary-light-blue);
+            padding: 30px;
+            border-radius: var(--radius);
+        }
+
+        /* Login/Register Page */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: none;
+            border: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: var(--primary-blue);
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-blue);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        /* 404 Page */
+        .page-404 {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .error-code {
+            font-family: 'Poppins', sans-serif;
+            font-size: 8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        /* Wishlist Page */
+        .wishlist-empty {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .wishlist-empty i {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background-color: var(--bg-light);
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 1024px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .about-content, .contact-container, .tour-detail-header {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .tours-grid, .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-box {
+                padding: 30px 20px;
+            }
+            
+            .error-code {
+                font-size: 6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== HEADER ==================== -->
+    <header id="main-header">
+        <div class="container nav-container">
+            <a href="#home" class="logo" onclick="showPage('home')">
+                <i class="fas fa-compass"></i> Traveler<span>.</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#home" class="nav-link active" onclick="showPage('home')">Home</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link" onclick="showPage('about')">About</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a href="#listing" class="nav-link">Listing <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#tours" onclick="showPage('tours')">All Tours</a>
+                            <a href="#destinations" onclick="showPage('destinations')">Destinations</a>
+                            <a href="#wishlist" onclick="showPage('wishlist')">My Wishlist</a>
+                        </div>
+                    </li>
+                    
+                    <li class="nav-item"><a href="#tour-details" class="nav-link" onclick="showPage('tour-details')">Tour Details</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a href="#pages" class="nav-link">Pages <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#blog" onclick="showPage('blog')">Blog</a>
+                            <a href="#login" onclick="showPage('login')">Login/Register</a>
+                            <a href="#404" onclick="showPage('404')">404 Page</a>
+                        </div>
+                    </li>
+                    
+                    <li class="nav-item"><a href="#contact" class="nav-link" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-icons">
+                <select class="currency-selector">
+                    <option>USD $</option>
+                    <option>EUR €</option>
+                    <option>GBP £</option>
+                    <option>JPY ¥</option>
+                </select>
+                
+                <button class="icon-btn" id="wishlist-icon" onclick="showPage('wishlist')">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-count">3</span>
+                </button>
+                
+                <button class="icon-btn" id="user-icon" onclick="showPage('login')">
+                    <i class="far fa-user"></i>
+                </button>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== PAGE SECTIONS ==================== -->
+    
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Your world of joy</h1>
+                <p>Find what makes you happy anytime, anywhere. Discover breathtaking destinations and create unforgettable memories.</p>
+                
+                <div class="search-box">
+                    <form class="search-form" id="searchForm">
+                        <div class="form-group">
+                            <label for="location">Destination</label>
+                            <input type="text" id="location" class="form-control" placeholder="Where to?">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="check-in">Check-in</label>
+                            <input type="date" id="check-in" class="form-control" value="2026-06-10">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="check-out">Check-out</label>
+                            <input type="date" id="check-out" class="form-control" value="2026-06-17">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="travelers">Travelers</label>
+                            <select id="travelers" class="form-control">
+                                <option>1 Traveler</option>
+                                <option selected>2 Travelers</option>
+                                <option>3 Travelers</option>
+                                <option>4+ Travelers</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i> Search Tours
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Top Destinations</h2>
+            <p class="section-subtitle">Explore the world's most breathtaking places loved by travelers worldwide</p>
+            
+            <div class="destinations-slider-container">
+                <button class="slider-btn prev" id="dest-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="destinations-slider" id="destinations-slider">
+                    <!-- Destination cards will be generated by JavaScript -->
+                </div>
+                
+                <button class="slider-btn next" id="dest-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Get inspired for your next trip</h2>
+            <p class="section-subtitle">Browse our handpicked collection of amazing tour experiences</p>
+            
+            <div class="tours-filter" id="tours-filter">
+                <button class="filter-btn active" data-filter="all">All Tours</button>
+                <button class="filter-btn" data-filter="featured">Featured</button>
+                <button class="filter-btn" data-filter="europe">Europe</button>
+                <button class="filter-btn" data-filter="asia">Asia</button>
+                <button class="filter-btn" data-filter="beach">Beach</button>
+            </div>
+            
+            <div class="tours-grid" id="tours-grid">
+                <!-- Tour cards will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Recommended for you</h2>
+            <p class="section-subtitle">Curated selections based on your interests and traveler reviews</p>
+            
+            <div class="carousel-container">
+                <div class="carousel" id="recommended-carousel">
+                    <!-- Carousel items will be generated by JavaScript -->
+                </div>
+                
+                <div class="carousel-dots" id="carousel-dots">
+                    <!-- Dots will be generated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Stories, tips, and guides</h2>
+            <p class="section-subtitle">From the travel community and our expert writers</p>
+            
+            <div class="blog-grid" id="blog-grid">
+                <!-- Blog cards will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="newsletter">
+                <h3>Get special offers, and more from Traveler</h3>
+                <p>Subscribe to see secret deals, prices drop the moment you sign up!</p>
+                
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn">Subscribe</button>
+                </form>
+                <p class="form-message" id="newsletterMessage"></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about-page" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>About Us</h1>
+                <p>Discover the story behind Traveler and our mission to connect people with unforgettable experiences around the globe.</p>
+            </div>
+        </div>
+        
+        <section class="container">
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Traveler Team">
+                </div>
+                
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2015, Traveler began as a small team of passionate explorers with a shared dream: to make extraordinary travel experiences accessible to everyone. What started as a blog sharing off-the-beaten-path destinations has grown into a global platform connecting travelers with authentic, life-changing adventures.</p>
+                    <p>We believe travel has the power to transform lives, broaden perspectives, and create connections across cultures. That's why we carefully curate every tour, activity, and destination on our platform to ensure meaningful, sustainable, and unforgettable experiences.</p>
+                    <p>Today, we're proud to have helped over 500,000 travelers discover the world, with tours in 65 countries across all seven continents. Our commitment to quality, sustainability, and exceptional customer service remains at the heart of everything we do.</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">500K+</div>
+                            <div class="stat-label">Happy Travelers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">65+</div>
+                            <div class="stat-label">Countries</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2.5K+</div>
+                            <div class="stat-label">Tours & Activities</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Positive Reviews</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TOURS LISTING PAGE -->
+    <div id="tours-page" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>All Tours</h1>
+                <p>Browse our complete collection of handpicked tours and travel experiences around the world.</p>
+            </div>
+        </div>
+        
+        <section class="container">
+            <div class="tours-filter">
+                <button class="filter-btn active" data-filter="all">All Tours</button>
+                <button class="filter-btn" data-filter="featured">Featured</button>
+                <button class="filter-btn" data-filter="europe">Europe</button>
+                <button class="filter-btn" data-filter="asia">Asia</button>
+                <button class="filter-btn" data-filter="beach">Beach</button>
+                <button class="filter-btn" data-filter="mountain">Mountain</button>
+                <button class="filter-btn" data-filter="cultural">Cultural</button>
+            </div>
+            
+            <div class="tours-grid" id="all-tours-grid">
+                <!-- Tour cards will be generated by JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <!-- TOUR DETAILS PAGE -->
+    <div id="tour-details-page" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Italian Lakes & Alps Adventure</h1>
+                <p>An unforgettable 10-day journey through Italy's most spectacular lakes and Alpine landscapes</p>
+            </div>
+        </div>
+        
+        <section class="container">
+            <div class="tour-detail-header">
+                <div class="tour-detail-gallery">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Italian Lakes">
+                </div>
+                
+                <div class="tour-detail-info">
+                    <div class="tour-detail-price">$2,499 <span style="font-size: 1rem; color: var(--text-gray);">/person</span></div>
+                    
+                    <div class="detail-item">
+                        <span><i class="far fa-calendar-alt"></i> Duration</span>
+                        <strong>10 days</strong>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span><i class="fas fa-users"></i> Group Size</span>
+                        <strong>Max 12 people</strong>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span><i class="fas fa-map-marker-alt"></i> Destination</span>
+                        <strong>Italy, Switzerland</strong>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span><i class="fas fa-flag"></i> Tour Type</span>
+                        <strong>Adventure, Cultural</strong>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span><i class="far fa-star"></i> Rating</span>
+                        <strong>4.9 (128 reviews)</strong>
+                    </div>
+                    
+                    <button class="btn book-now-btn">Book Now</button>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="addToWishlist('tour-detail')">
+                        <i class="far fa-heart"></i> Add to Wishlist
+                    </button>
+                </div>
+            </div>
+            
+            <div class="about-text" style="margin-top: 50px;">
+                <h2>Tour Overview</h2>
+                <p>Embark on a breathtaking journey through the Italian Lakes District and the majestic Alps. This 10-day adventure takes you from the glamorous shores of Lake Como to the dramatic peaks of the Dolomites, with immersive cultural experiences, gourmet dining, and comfortable accommodations throughout.</p>
+                
+                <h3 style="margin-top: 30px;">What's Included</h3>
+                <ul style="color: var(--text-gray); line-height: 1.7; margin-top: 15px; padding-left: 20px;">
+                    <li>All accommodations in 4-star hotels and charming alpine lodges</li>
+                    <li>Daily breakfast, 5 gourmet dinners, and 3 lunches</li>
+                    <li>Private transportation throughout the tour</li>
+                    <li>Expert local guides for all activities and tours</li>
+                    <li>All entrance fees to attractions and parks</li>
+                    <li>Boat tour of Lake Como and Lake Garda</li>
+                    <li>Cable car ride to the top of Monte Baldo</li>
+                    <li>Wine tasting at a family-run vineyard in Franciacorta</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- DESTINATIONS PAGE -->
+    <div id="destinations-page" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Destinations</h1>
+                <p>Explore our collection of handpicked destinations across the globe, each offering unique experiences.</p>
+            </div>
+        </div>
+        
+        <section class="container">
+            <div class="tours-grid">
+                <div class="destination-card" style="width: 100%;">
+                    <div class="destination-img" style="width: 100%; height: 250px; border-radius: var(--radius);">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Europe" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius);">
+                    </div>
+                    <div class="tour-content">
+                        <h3 class="tour-title">Europe</h3>
+                        <p>From the romantic streets of Paris to the stunning fjords of Norway, Europe offers endless diversity and history.</p>
+                        <div class="tour-details">
+                            <div class="tour-duration">
+                                <i class="far fa-clock"></i> 24+ tours
+                            </div>
+                            <a href="#tours" class="btn" onclick="showPage('tours')">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="destination-card" style="width: 100%;">
+                    <div class="destination-img" style="width: 100%; height: 250px; border-radius: var(--radius);">
+                        <img src="https://images.unsplash.com/photo-1534008897995-27a23e859048?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Asia" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius);">
+                    </div>
+                    <div class="tour-content">
+                        <h3 class="tour-title">Asia</h3>
+                        <p>Ancient temples, bustling cities, serene beaches, and vibrant cultures await in this diverse continent.</p>
+                        <div class="tour-details">
+                            <div class="tour-duration">
+                                <i class="far fa-clock"></i> 18+ tours
+                            </div>
+                            <a href="#tours" class="btn" onclick="showPage('tours')">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="destination-card" style="width: 100%;">
+                    <div class="destination-img" style="width: 100%; height: 250px; border-radius: var(--radius);">
+                        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="North America" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius);">
+                    </div>
+                    <div class="tour-content">
+                        <h3 class="tour-title">North America</h3>
+                        <p>From the national parks of the USA to the cultural richness of Mexico and Canada's wilderness.</p>
+                        <div class="tour-details">
+                            <div class="tour-duration">
+                                <i class="far fa-clock"></i> 15+ tours
+                            </div>
+                            <a href="#tours" class="btn" onclick="showPage('tours')">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- BLOG PAGE -->
+    <div id="blog-page" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Travel Stories & Guides</h1>
+                <p>Insights, tips, and stories from our travel experts and community members around the world.</p>
+            </div>
+        </div>
+        
+        <section class="container">
+            <div class="blog-grid" id="full-blog-grid">
+                <!-- Blog cards will be generated by JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact-page" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Have questions or need help planning your next adventure? Our team is here to assist you.</p>
+            </div>
+        </div>
+        
+        <section class="container">
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h2 style="margin-bottom: 20px;">Send us a message</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info-box">
+                    <h2 style="margin-bottom: 25px;">Get in touch</h2>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary-blue); font-size: 1.2rem;"></i>
+                            <div>
+                                <h4 style="margin-bottom: 5px;">Our Office</h4>
+                                <p>123 Travel Street, Suite 500<br>San Francisco, CA 94107</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone" style="color: var(--primary-blue); font-size: 1.2rem;"></i>
+                            <div>
+                                <h4 style="margin-bottom: 5px;">Phone Number</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope" style="color: var(--primary-blue); font-size: 1.2rem;"></i>
+                            <div>
+                                <h4 style="margin-bottom: 5px;">Email Address</h4>
+                                <p>hello@traveler.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock" style="color: var(--primary-blue); font-size: 1.2rem;"></i>
+                            <div>
+                                <h4 style="margin-bottom: 5px;">Business Hours</h4>
+                                <p>Monday - Friday: 9am - 6pm<br>Saturday: 10am - 4pm</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- LOGIN/REGISTER PAGE -->
+    <div id="login-page" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Welcome Back</h1>
+                <p>Sign in to your account or create a new one to access your bookings, wishlist, and special offers.</p>
+            </div>
+        </div>
+        
+        <section class="container">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login">Login</button>
+                        <button class="auth-tab" data-tab="register">Register</button>
+                    </div>
+                    
+                    <form class="auth-form active" id="loginForm">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" class="form-control" required>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox"> Remember me
+                            </label>
+                            <a href="#" style="color: var(--primary-blue); text-decoration: none;">Forgot password?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+                        
+                        <div style="text-align: center; margin-top: 20px; color: var(--text-gray);">
+                            Or continue with
+                        </div>
+                        
+                        <div style="display: flex; gap: 15px; margin-top: 15px;">
+                            <button type="button" class="btn btn-outline" style="flex: 1;">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                            <button type="button" class="btn btn-outline" style="flex: 1;">
+                                <i class="fab fa-facebook-f"></i> Facebook
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <form class="auth-form" id="registerForm">
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <input type="text" id="register-name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-email">Email Address</label>
+                            <input type="email" id="register-email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-confirm">Confirm Password</label>
+                            <input type="password" id="register-confirm" class="form-control" required>
+                        </div>
+                        
+                        <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 20px; cursor: pointer;">
+                            <input type="checkbox" required>
+                            <span style="font-size: 0.9rem;">I agree to the <a href="#" style="color: var(--primary-blue);">Terms of Service</a> and <a href="#" style="color: var(--primary-blue);">Privacy Policy</a></span>
+                        </label>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- WISHLIST PAGE -->
+    <div id="wishlist-page" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>My Wishlist</h1>
+                <p>Save your favorite tours and destinations for easy access when you're ready to book.</p>
+            </div>
+        </div>
+        
+        <section class="container">
+            <div class="tours-grid" id="wishlist-grid">
+                <!-- Wishlist items will be generated by JavaScript -->
+            </div>
+            
+            <div id="empty-wishlist" class="wishlist-empty" style="display: none;">
+                <i class="far fa-heart"></i>
+                <h2 style="margin-bottom: 15px;">Your wishlist is empty</h2>
+                <p style="color: var(--text-gray); margin-bottom: 25px;">Start exploring tours and add your favorites here!</p>
+                <a href="#tours" class="btn" onclick="showPage('tours')">Browse Tours</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- 404 PAGE -->
+    <div id="page-404" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Page Not Found</h1>
+                <p>The page you're looking for doesn't exist or has been moved.</p>
+            </div>
+        </div>
+        
+        <section class="container">
+            <div class="page-404">
+                <div class="error-code">404</div>
+                <h2 style="margin-bottom: 20px;">Oops! Page Not Found</h2>
+                <p style="color: var(--text-gray); max-width: 600px; margin: 0 auto 30px;">The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+                <a href="#home" class="btn" onclick="showPage('home')">Back to Homepage</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL FOR BLOG CONTENT -->
+    <div class="modal" id="blogModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Traveler</h4>
+                    <p style="color: #d1d5db; margin-bottom: 20px;">Your world of joy begins here. We connect travelers with unforgettable experiences around the globe.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Safety Information</a></li>
+                        <li><a href="#">Cancellation Options</a></li>
+                        <li><a href="#">COVID-19 Response</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Affiliate Program</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Travel Street, San Francisco, CA</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>hello@traveler.com</span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-icon"><i class="fab fa-cc-visa"></i></div>
+                        <div class="payment-icon"><i class="fab fa-cc-mastercard"></i></div>
+                        <div class="payment-icon"><i class="fab fa-cc-amex"></i></div>
+                        <div class="payment-icon"><i class="fab fa-cc-paypal"></i></div>
+                        <div class="payment-icon"><i class="fab fa-cc-apple-pay"></i></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Traveler. All rights reserved. | <a href="#" style="color: #9ca3af;">Privacy Policy</a> | <a href="#" style="color: #9ca3af;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==================== GLOBAL VARIABLES & DATA ====================
+        let currentPage = 'home';
+        let wishlist = JSON.parse(localStorage.getItem('travelerWishlist')) || [];
+        let carouselInterval;
+        
+        // Sample data for destinations
+        const destinations = [
+            { id: 1, name: "Santorini, Greece", image: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", tourCount: "24 tours" },
+            { id: 2, name: "Bali, Indonesia", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?ixlib=rb-4.0.3&auto=format&fit=crop&w-800&q=80", tourCount: "18 tours" },
+            { id: 3, name: "Swiss Alps", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", tourCount: "32 tours" },
+            { id: 4, name: "Kyoto, Japan", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", tourCount: "15 tours" },
+            { id: 5, name: "Amalfi Coast", image: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", tourCount: "22 tours" },
+            { id: 6, name: "Iceland", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", tourCount: "19 tours" }
+        ];
+        
+        // Sample data for tours
+        const tours = [
+            { id: 1, title: "Italian Lakes & Alps Adventure", location: "Italy", image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", rating: 4.9, reviews: 128, price: 2499, duration: "10 days", featured: true, category: "europe", wishlisted: false },
+            { id: 2, title: "Bali Cultural Immersion", location: "Indonesia", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", rating: 4.7, reviews: 94, price: 1299, duration: "8 days", featured: true, category: "asia", wishlisted: true },
+            { id: 3, title: "Swiss Alpine Hiking", location: "Switzerland", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", rating: 4.8, reviews: 76, price: 1899, duration: "7 days", featured: true, category: "europe", wishlisted: false },
+            { id: 4, title: "Japanese Cultural Journey", location: "Japan", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", rating: 4.9, reviews: 112, price: 2999, duration: "12 days", featured: false, category: "asia", wishlisted: false },
+            { id: 5, title: "Amalfi Coast & Sicily", location: "Italy", image: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", rating: 4.6, reviews: 68, price: 2199, duration: "9 days", featured: false, category: "europe", wishlisted: true },
+            { id: 6, title: "Thai Island Hopping", location: "Thailand", image: "https://images.unsplash.com/photo-1528164344705-47542687000d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", rating: 4.5, reviews: 89, price: 1599, duration: "10 days", featured: true, category: "beach", wishlisted: false }
+        ];
+        
+        // Sample data for blog posts
+        const blogPosts = [
+            { id: 1, title: "A Seaside Reset in Laguna Beach Neighborhoods", category: "Beach", image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", excerpt: "From the iconic to the unexpected, the city of San Francisco never ceases to surprise. Kick-start your effortlessly delivered Northern California holiday..." },
+            { id: 2, title: "Tiptoe through the Tulips of Washington", category: "Nature", image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", excerpt: "2021 will be a Different Skagit Valley Tulip Festival. We know there will be restrictions on the number of people who can visit our fields and gardens..." },
+            { id: 3, title: "The city of San Francisco never ceases to surprise", category: "City", image: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", excerpt: "This article is part of Earth Refuge's Spotlight Series on Philadelphia. During the summer of 2021, cities across the United States have seen record breaking temperatures..." }
+        ];
+        
+        // ==================== INITIALIZATION FUNCTION ====================
+        function initApp() {
+            // Initialize header scroll effect
+            window.addEventListener('scroll', handleHeaderScroll);
+            
+            // Initialize navigation
+            setupNavigation();
+            
+            // Initialize destination slider
+            initDestinationSlider();
+            
+            // Initialize tours
+            renderTours();
+            renderAllTours();
+            
+            // Initialize recommended carousel
+            initCarousel();
+            
+            // Initialize blog posts
+            renderBlogPosts();
+            renderFullBlogPosts();
+            
+            // Initialize wishlist
+            updateWishlistCount();
+            renderWishlist();
+            
+            // Initialize forms
+            setupForms();
+            
+            // Initialize modal
+            setupModal();
+            
+            // Initialize auth tabs
+            setupAuthTabs();
+        }
+        
+        // ==================== HEADER & NAVIGATION FUNCTIONS ====================
+        function handleHeaderScroll() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+        
+        function setupNavigation() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            // Toggle mobile menu
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking a link
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+            
+            // Set active nav link based on current page
+            updateActiveNavLink();
+        }
+        
+        function updateActiveNavLink() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentPage}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // ==================== PAGE ROUTING FUNCTIONS ====================
+        function showPage(pageId) {
+            // Hide current page
+            const currentPageElement = document.getElementById(`${currentPage}-page`);
+            if (currentPageElement) {
+                currentPageElement.classList.remove('active');
+            }
+            
+            // Show new page
+            const newPageElement = document.getElementById(`${pageId}-page`);
+            if (newPageElement) {
+                newPageElement.classList.add('active');
+                currentPage = pageId;
+                
+                // Update URL hash
+                window.location.hash = pageId;
+                
+                // Update active nav link
+                updateActiveNavLink();
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+                
+                // Handle page-specific initializations
+                if (pageId === 'wishlist') {
+                    renderWishlist();
+                }
+            } else {
+                // If page doesn't exist, show 404
+                showPage('404');
+            }
+        }
+        
+        // Handle URL hash changes
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.substring(1) || 'home';
+            showPage(hash);
+        });
+        
+        // ==================== DESTINATION SLIDER FUNCTIONS ====================
+        function initDestinationSlider() {
+            const slider = document.getElementById('destinations-slider');
+            const prevBtn = document.getElementById('dest-prev');
+            const nextBtn = document.getElementById('dest-next');
+            
+            // Clear existing content
+            slider.innerHTML = '';
+            
+            // Create destination cards
+            destinations.forEach(destination => {
+                const card = document.createElement('div');
+                card.className = 'destination-card';
+                card.innerHTML = `
+                    <img src="${destination.image}" alt="${destination.name}" class="destination-img">
+                    <h3 class="destination-name">${destination.name}</h3>
+                    <p class="tour-count">${destination.tourCount}</p>
+                `;
+                slider.appendChild(card);
+            });
+            
+            let currentPosition = 0;
+            const cardWidth = 250; // 220px width + 30px gap
+            
+            // Next button event
+            nextBtn.addEventListener('click', () => {
+                const maxPosition = -(destinations.length - 4) * cardWidth;
+                if (currentPosition > maxPosition) {
+                    currentPosition -= cardWidth;
+                    slider.style.transform = `translateX(${currentPosition}px)`;
+                }
+            });
+            
+            // Previous button event
+            prevBtn.addEventListener('click', () => {
+                if (currentPosition < 0) {
+                    currentPosition += cardWidth;
+                    slider.style.transform = `translateX(${currentPosition}px)`;
+                }
+            });
+        }
+        
+        // ==================== TOUR FUNCTIONS ====================
+        function renderTours(filter = 'all') {
+            const toursGrid = document.getElementById('tours-grid');
+            toursGrid.innerHTML = '';
+            
+            let filteredTours = tours;
+            if (filter !== 'all') {
+                filteredTours = tours.filter(tour => tour.category === filter || (filter === 'featured' && tour.featured));
+            }
+            
+            filteredTours.forEach(tour => {
+                const isWishlisted = wishlist.includes(tour.id);
+                const tourCard = createTourCard(tour, isWishlisted);
+                toursGrid.appendChild(tourCard);
+            });
+            
+            // Setup filter buttons
+            setupFilterButtons();
+        }
+        
+        function renderAllTours() {
+            const allToursGrid = document.getElementById('all-tours-grid');
+            allToursGrid.innerHTML = '';
+            
+            // Add more tours for the all tours page
+            const allTours = [...tours];
+            
+            // Add additional tours
+            for (let i = 7; i <= 12; i++) {
+                allTours.push({
+                    id: i,
+                    title: `Tour Destination ${i}`,
+                    location: ["France", "Spain", "Portugal", "Greece", "Croatia"][Math.floor(Math.random() * 5)],
+                    image: `https://images.unsplash.com/photo-${1500000000000 + i}?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80`,
+                    rating: (4 + Math.random() * 0.9).toFixed(1),
+                    reviews: Math.floor(Math.random() * 200) + 20,
+                    price: Math.floor(Math.random() * 2000) + 800,
+                    duration: `${Math.floor(Math.random() * 10) + 5} days`,
+                    featured: Math.random() > 0.5,
+                    category: ["europe", "asia", "beach", "mountain", "cultural"][Math.floor(Math.random() * 5)],
+                    wishlisted: false
+                });
+            }
+            
+            allTours.forEach(tour => {
+                const isWishlisted = wishlist.includes(tour.id);
+                const tourCard = createTourCard(tour, isWishlisted);
+                allToursGrid.appendChild(tourCard);
+            });
+            
+            // Setup filter buttons for all tours page
+            setupFilterButtons('all-tours-grid');
+        }
+        
+        function createTourCard(tour, isWishlisted) {
+            const card = document.createElement('div');
+            card.className = 'tour-card';
+            card.setAttribute('data-category', tour.category);
+            card.setAttribute('data-id', tour.id);
+            
+            card.innerHTML = `
+                <div class="tour-image-container">
+                    <img src="${tour.image}" alt="${tour.title}" class="tour-img">
+                    ${tour.featured ? '<span class="tour-badge">Featured</span>' : ''}
+                    <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" data-id="${tour.id}">
+                        <i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>
+                    </button>
+                </div>
+                <div class="tour-content">
+                    <div class="tour-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${tour.location}</span>
+                    </div>
+                    <h3 class="tour-title">${tour.title}</h3>
+                    <div class="tour-rating">
+                        <div class="stars">
+                            ${generateStars(tour.rating)}
+                        </div>
+                        <span class="rating-value">${tour.rating}</span>
+                        <span class="reviews">(${tour.reviews} reviews)</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-duration">
+                            <i class="far fa-clock"></i>
+                            <span>${tour.duration}</span>
+                        </div>
+                        <div class="tour-price">
+                            <span>$${tour.price}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listener to wishlist button
+            const wishlistBtn = card.querySelector('.wishlist-btn');
+            wishlistBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleWishlist(tour.id);
+            });
+            
+            // Add click event to view tour details
+            card.addEventListener('click', () => {
+                showPage('tour-details');
+            });
+            
+            return card;
+        }
+        
+        function generateStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < 5; i++) {
+                if (i < fullStars) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === fullStars && hasHalfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return stars;
+        }
+        
+        function setupFilterButtons(gridId = 'tours-grid') {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    // Get filter value
+                    const filter = button.getAttribute('data-filter');
+                    
+                    // Filter tours
+                    if (gridId === 'all-tours-grid') {
+                        filterAllTours(filter);
+                    } else {
+                        renderTours(filter);
+                    }
+                });
+            });
+        }
+        
+        function filterAllTours(filter) {
+            const allToursGrid = document.getElementById('all-tours-grid');
+            const tourCards = allToursGrid.querySelectorAll('.tour-card');
+            
+            tourCards.forEach(card => {
+                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                    card.style.display = 'block';
+                } else if (filter === 'featured') {
+                    const hasBadge = card.querySelector('.tour-badge');
+                    card.style.display = hasBadge ? 'block' : 'none';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // ==================== WISHLIST FUNCTIONS ====================
+        function toggleWishlist(tourId) {
+            const index = wishlist.indexOf(tourId);
+            
+            if (index === -1) {
+                // Add to wishlist
+                wishlist.push(tourId);
+            } else {
+                // Remove from wishlist
+                wishlist.splice(index, 1);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('travelerWishlist', JSON.stringify(wishlist));
+            
+            // Update UI
+            updateWishlistCount();
+            updateWishlistButton(tourId);
+            
+            // If on wishlist page, update the display
+            if (currentPage === 'wishlist') {
+                renderWishlist();
+            }
+        }
+        
+        function updateWishlistCount() {
+            const wishlistCount = document.querySelector('.wishlist-count');
+            if (wishlistCount) {
+                wishlistCount.textContent = wishlist.length;
+                
+                if (wishlist.length === 0) {
+                    wishlistCount.style.display = 'none';
+                } else {
+                    wishlistCount.style.display = 'flex';
+                }
+            }
+        }
+        
+        function updateWishlistButton(tourId) {
+            const wishlistBtn = document.querySelector(`.wishlist-btn[data-id="${tourId}"]`);
+            if (wishlistBtn) {
+                const isWishlisted = wishlist.includes(tourId);
+                wishlistBtn.classList.toggle('active', isWishlisted);
+                wishlistBtn.innerHTML = `<i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>`;
+            }
+        }
+        
+        function renderWishlist() {
+            const wishlistGrid = document.getElementById('wishlist-grid');
+            const emptyWishlist = document.getElementById('empty-wishlist');
+            
+            if (wishlist.length === 0) {
+                wishlistGrid.innerHTML = '';
+                emptyWishlist.style.display = 'block';
+                return;
+            }
+            
+            emptyWishlist.style.display = 'none';
+            wishlistGrid.innerHTML = '';
+            
+            const wishlistedTours = tours.filter(tour => wishlist.includes(tour.id));
+            
+            wishlistedTours.forEach(tour => {
+                const isWishlisted = true;
+                const tourCard = createTourCard(tour, isWishlisted);
+                wishlistGrid.appendChild(tourCard);
+            });
+        }
+        
+        function addToWishlist(tourId) {
+            // This is a simplified version for the tour details page button
+            toggleWishlist('tour-detail');
+            
+            // Show a confirmation message
+            const message = wishlist.includes('tour-detail') 
+                ? 'Added to your wishlist!' 
+                : 'Removed from your wishlist!';
+            
+            alert(message);
+        }
+        
+        // ==================== CAROUSEL FUNCTIONS ====================
+        function initCarousel() {
+            const carousel = document.getElementById('recommended-carousel');
+            const dotsContainer = document.getElementById('carousel-dots');
+            
+            // Clear existing content
+            carousel.innerHTML = '';
+            dotsContainer.innerHTML = '';
+            
+            // Create carousel items (using first 3 tours)
+            const carouselTours = tours.slice(0, 3);
+            
+            carouselTours.forEach((tour, index) => {
+                // Create carousel item
+                const item = document.createElement('div');
+                item.className = 'carousel-item';
+                item.innerHTML = `
+                    <div class="tour-card">
+                        <div class="tour-image-container">
+                            <img src="${tour.image}" alt="${tour.title}" class="tour-img">
+                            ${tour.featured ? '<span class="tour-badge">Featured</span>' : ''}
+                            <button class="wishlist-btn ${wishlist.includes(tour.id) ? 'active' : ''}" data-id="${tour.id}">
+                                <i class="${wishlist.includes(tour.id) ? 'fas' : 'far'} fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="tour-content">
+                            <div class="tour-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${tour.location}</span>
+                            </div>
+                            <h3 class="tour-title">${tour.title}</h3>
+                            <div class="tour-rating">
+                                <div class="stars">
+                                    ${generateStars(tour.rating)}
+                                </div>
+                                <span class="rating-value">${tour.rating}</span>
+                                <span class="reviews">(${tour.reviews} reviews)</span>
+                            </div>
+                            <div class="tour-details">
+                                <div class="tour-duration">
+                                    <i class="far fa-clock"></i>
+                                    <span>${tour.duration}</span>
+                                </div>
+                                <div class="tour-price">
+                                    <span>$${tour.price}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                carousel.appendChild(item);
+                
+                // Add wishlist button event
+                const wishlistBtn = item.querySelector('.wishlist-btn');
+                wishlistBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleWishlist(tour.id);
+                });
+                
+                // Create dot
+                const dot = document.createElement('div');
+                dot.className = `dot ${index === 0 ? 'active' : ''}`;
+                dot.setAttribute('data-index', index);
+                dot.addEventListener('click', () => {
+                    goToSlide(index);
+                });
+                dotsContainer.appendChild(dot);
+            });
+            
+            // Initialize carousel state
+            let currentSlide = 0;
+            const totalSlides = carouselTours.length;
+            
+            // Function to go to specific slide
+            function goToSlide(index) {
+                currentSlide = index;
+                carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update active dot
+                dotsContainer.querySelectorAll('.dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentSlide);
+                });
+            }
+            
+            // Auto-advance carousel
+            carouselInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                goToSlide(currentSlide);
+            }, 5000);
+            
+            // Pause carousel on hover
+            carousel.addEventListener('mouseenter', () => {
+                clearInterval(carouselInterval);
+            });
+            
+            carousel.addEventListener('mouseleave', () => {
+                carouselInterval = setInterval(() => {
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                    goToSlide(currentSlide);
+                }, 5000);
+            });
+        }
+        
+        // ==================== BLOG FUNCTIONS ====================
+        function renderBlogPosts() {
+            const blogGrid = document.getElementById('blog-grid');
+            blogGrid.innerHTML = '';
+            
+            blogPosts.forEach(post => {
+                const blogCard = createBlogCard(post);
+                blogGrid.appendChild(blogCard);
+            });
+        }
+        
+        function renderFullBlogPosts() {
+            const fullBlogGrid = document.getElementById('full-blog-grid');
+            fullBlogGrid.innerHTML = '';
+            
+            // Create more blog posts for the full blog page
+            const allBlogPosts = [...blogPosts];
+            
+            // Add more blog posts
+            const additionalPosts = [
+                { id: 4, title: "The Castle on the Cliff: Majestic, Magic, Manoir", category: "Architecture", image: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", excerpt: "Thousands of migrants – of whom, many are children – suffer from deadly heat conditions at the US-Mexico border..." },
+                { id: 5, title: "All Aboard the Rocky Mountaineer Five-Year-Old", category: "Adventure", image: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", excerpt: "In this interview, correspondent Polly Nash talks to fire fighter Cami Schafer about one of the many frightening effects of climate change..." },
+                { id: 6, title: "Redfin Ranks the Most Competitive Neighborhoods", category: "City", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", excerpt: "In this week's interview, Ole ter Wey talks to climate activist Grace Fong about the importance of climate education..." }
+            ];
+            
+            allBlogPosts.push(...additionalPosts);
+            
+            allBlogPosts.forEach(post => {
+                const blogCard = createBlogCard(post);
+                fullBlogGrid.appendChild(blogCard);
+            });
+        }
+        
+        function createBlogCard(post) {
+            const card = document.createElement('div');
+            card.className = 'blog-card';
+            card.setAttribute('data-id', post.id);
+            
+            card.innerHTML = `
+                <div class="blog-image-container">
+                    <img src="${post.image}" alt="${post.title}" class="blog-img">
+                    <span class="blog-category">${post.category}</span>
+                </div>
+                <div class="blog-content">
+                    <h3 class="blog-title">${post.title}</h3>
+                    <p class="blog-excerpt">${post.excerpt}</p>
+                    <a href="#" class="read-more" data-id="${post.id}">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            `;
+            
+            // Add event listener to Read More link
+            const readMoreLink = card.querySelector('.read-more');
+            readMoreLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                openBlogModal(post.id);
+            });
+            
+            return card;
+        }
+        
+        // ==================== MODAL FUNCTIONS ====================
+        function setupModal() {
+            const modal = document.getElementById('blogModal');
+            const closeModal = document.getElementById('closeModal');
+            
+            // Close modal when clicking X
+            closeModal.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside content
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+            
+            // Close modal with Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    modal.classList.remove('active');
+                }
+            });
+        }
+        
+        function openBlogModal(postId) {
+            const modal = document.getElementById('blogModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            // Find the blog post
+            const allBlogPosts = [...blogPosts];
+            const additionalPosts = [
+                { id: 4, title: "The Castle on the Cliff: Majestic, Magic, Manoir", category: "Architecture", image: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", excerpt: "Thousands of migrants – of whom, many are children – suffer from deadly heat conditions at the US-Mexico border..." },
+                { id: 5, title: "All Aboard the Rocky Mountaineer Five-Year-Old", category: "Adventure", image: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", excerpt: "In this interview, correspondent Polly Nash talks to fire fighter Cami Schafer about one of the many frightening effects of climate change..." },
+                { id: 6, title: "Redfin Ranks the Most Competitive Neighborhoods", category: "City", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", excerpt: "In this week's interview, Ole ter Wey talks to climate activist Grace Fong about the importance of climate education..." }
+            ];
+            allBlogPosts.push(...additionalPosts);
+            
+            const post = allBlogPosts.find(p => p.id === postId) || allBlogPosts[0];
+            
+            // Set modal content
+            modalBody.innerHTML = `
+                <h2>${post.title}</h2>
+                <div style="display: flex; align-items: center; gap: 15px; margin: 20px 0; color: var(--text-gray);">
+                    <span class="blog-category">${post.category}</span>
+                    <span><i class="far fa-clock"></i> 5 min read</span>
+                </div>
+                <img src="${post.image}" alt="${post.title}" style="width: 100%; height: 400px; object-fit: cover; border-radius: var(--radius); margin-bottom: 30px;">
+                <div style="line-height: 1.7; color: var(--text-gray);">
+                    <p>${post.excerpt}</p>
+                    <p>From the iconic to the unexpected, the city of San Francisco never ceases to surprise. Kick-start your effortlessly delivered Northern California holiday in the cosmopolitan hills of The City. Join your Travel Director and fellow travellers for a Welcome Reception at your hotel.</p>
+                    <p>Welcome Reception From the iconic to the unexpected, the city of San Francisco never ceases to surprise. Kick-start your effortlessly delivered Northern California holiday in the cosmopolitan hills of The City. Join your Travel Director and fellow travellers for a Welcome Reception at your hotel.</p>
+                    <p>From the iconic to the unexpected, the city of San Francisco never ceases to surprise. Kick-start your effortlessly delivered Northern California holiday in the cosmopolitan hills of The City. Join your Travel Director and fellow travellers for a Welcome Reception at your hotel.</p>
+                </div>
+            `;
+            
+            // Show modal
+            modal.classList.add('active');
+        }
+        
+        // ==================== FORM HANDLING FUNCTIONS ====================
+        function setupForms() {
+            // Search form
+            const searchForm = document.getElementById('searchForm');
+            if (searchForm) {
+                searchForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const location = document.getElementById('location').value;
+                    const checkIn = document.getElementById('check-in').value;
+                    const checkOut = document.getElementById('check-out').value;
+                    const travelers = document.getElementById('travelers').value;
+                    
+                    // In a real app, this would filter tours based on search criteria
+                    alert(`Searching for tours in ${location || 'any destination'} from ${checkIn} to ${checkOut} for ${travelers}`);
+                    
+                    // For demo purposes, show the tours page
+                    showPage('tours');
+                });
+            }
+            
+            // Newsletter form
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const emailInput = newsletterForm.querySelector('.newsletter-input');
+                    const messageElement = document.getElementById('newsletterMessage');
+                    
+                    if (validateEmail(emailInput.value)) {
+                        messageElement.textContent = 'Thank you for subscribing! You will receive our special offers soon.';
+                        messageElement.className = 'form-message success';
+                        emailInput.value = '';
+                        
+                        // Reset message after 5 seconds
+                        setTimeout(() => {
+                            messageElement.textContent = '';
+                        }, 5000);
+                    } else {
+                        messageElement.textContent = 'Please enter a valid email address.';
+                        messageElement.className = 'form-message error';
+                    }
+                });
+            }
+            
+            // Contact form
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const subject = document.getElementById('subject').value;
+                    const message = document.getElementById('message').value;
+                    
+                    // In a real app, this would send the message to a server
+                    alert(`Thank you, ${name}! Your message has been sent. We'll get back to you soon.`);
+                    
+                    // Reset form
+                    contactForm.reset();
+                });
+            }
+            
+            // Login form
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const email = document.getElementById('login-email').value;
+                    const password = document.getElementById('login-password').value;
+                    
+                    // In a real app, this would authenticate with a server
+                    alert(`Welcome back! You are now logged in with ${email}`);
+                    
+                    // For demo purposes, go to home page
+                    showPage('home');
+                });
+            }
+            
+            // Register form
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('register-name').value;
+                    const email = document.getElementById('register-email').value;
+                    const password = document.getElementById('register-password').value;
+                    const confirmPassword = document.getElementById('register-confirm').value;
+                    
+                    if (password !== confirmPassword) {
+                        alert('Passwords do not match!');
+                        return;
+                    }
+                    
+                    // In a real app, this would register with a server
+                    alert(`Welcome, ${name}! Your account has been created.`);
+                    
+                    // For demo purposes, switch to login tab
+                    const loginTab = document.querySelector('.auth-tab[data-tab="login"]');
+                    if (loginTab) loginTab.click();
+                });
+            }
+        }
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function setupAuthTabs() {
+            const authTabs = document.querySelectorAll('.auth-tab');
+            const authForms = document.querySelectorAll('.auth-form');
+            
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    authTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Show corresponding form
+                    authForms.forEach(form => {
+                        form.classList.remove('active');
+                        if (form.id === `${tabId}Form`) {
+                            form.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+        
+        // ==================== INITIALIZE APP ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            
+            // Set initial page based on URL hash
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showPage(hash);
+            }
+        });
+    </script>
+</body>
+</html>
